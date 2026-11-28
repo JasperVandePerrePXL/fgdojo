@@ -65,6 +65,6 @@ data/tournament_slugs.json + data/games.json
 - `test.yml`: lint, format check and tests on PRs and pushes to `main`.
 - `deploy.yml`: on push to `main` (path-filtered, includes `app/`, `shared/`, `index.html`), Sat/Sun/Mon 20:00 UTC (results after the dojo) or manual — test, `npm run build`, `aws s3 sync dist` (HTML no-store, `data/` no-cache so browsers revalidate, assets 5 min).
 - `update-next-event.yml` (Sat/Sun/Mon 21:00 UTC): commits to `main` and dispatches the deploy workflow itself, since `GITHUB_TOKEN` pushes don't trigger workflows.
-- `next-dojo.yml`: keep-alive chain (one ~5h run updating every 30 min via `.github/scripts/next-dojo-loop.sh`, then `gh workflow run` itself; `23 */6 * * *` restarts it; concurrency keeps one chain). Upload only when changed.
+- `next-dojo.yml`: keep-alive chain (one ~5h run updating every 30 min via `.github/scripts/next-dojo-loop.sh`, then `gh workflow run` itself; `23 */6 * * *` restarts it; concurrency keeps one chain). Upload only when changed. The loop also starts `deploy.yml` (21:00 hour) and `update-next-event.yml` (22:00 hour) on Sat/Sun/Mon Brussels time, because GitHub drops their cron runs; the crons stay as backup.
 - CI uses Node 22; the start.gg cache is restored between runs via `actions/cache`.
 - Actions are pinned to commit SHAs (`# vX.Y.Z` comment), updated by hand (no Dependabot). CI installs with `npm ci`. Keep `graphql` on 16.x (graphql-request supports 14–16).

@@ -18,7 +18,7 @@ concurrency:
 
 permissions:
   contents: read
-  actions: write # to start the next run of this workflow
+  actions: write # to start the next run of this workflow and the weekend results jobs
 
 jobs:
   next-dojo:
@@ -49,10 +49,11 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: eu-west-3
 
-      - name: Update the card every 30 minutes
+      - name: Update the card every 30 minutes (and start the weekend results jobs)
         run: .github/scripts/next-dojo-loop.sh
         env:
           STARTGG_KEY: ${{ secrets.STARTGG_KEY }}
+          GH_TOKEN: ${{ github.token }}
 
       # Also after a failed step, but not when the run was cancelled on purpose.
       - name: Start the next run
