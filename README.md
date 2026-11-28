@@ -179,8 +179,12 @@ per game, and writes `{ "nextDojo": … }` (`toNextDojo` in `src/stats/next_dojo
 passed). The file is only written by that workflow: the deploy never uploads or deletes `data/next-dojo.json`, and
 the file is not committed (`.gitignore`). Run `npm run next-dojo` locally to see the card in `npm run dev`.
 
-**Results** are not live: they appear after the dojo, with the scheduled refresh on Saturday, Sunday and Monday
-evening (see [GitHub Actions](#github-actions)). Results only count for a dojo that is listed in
+**Results** are not live: they appear after the dojo, with the results deploy on Saturday, Sunday and Monday at
+21:00 Brussels time, followed at 22:00 by the next-event update (adds the next dojo). GitHub dropped these
+scheduled runs too, so the next-dojo chain starts them itself (`start_weekend_jobs` in
+`.github/scripts/next-dojo-loop.sh`, via `gh workflow run`); the `schedule` entries in `deploy.yml` and
+`update-next-event.yml` stay as a backup. If results are ever missing, start Actions → "Build and deploy" →
+Run workflow. Results only count for a dojo that is listed in
 `data/tournament_slugs.json`; the next-event workflow adds new dojos on Saturdays, Sundays and Mondays.
 
 GitHub may delay scheduled runs by 5-15 minutes at busy times, and disables schedules in a repository without
